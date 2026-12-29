@@ -123,6 +123,38 @@
       border-color: #007bff;
     }
 
+    /* URGENCY CHIPS */
+    .urgency-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 4px; }
+    .urgency-chip {
+      margin-top: 0;
+      padding: 10px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #f8fafc;
+      color: #475569;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      box-shadow: none;
+    }
+    .urgency-chip.active-normal { background: #dcfce7; color: #166534; border-color: #22c55e; }
+    .urgency-chip.active-urgent { background: #fef9c3; color: #854d0e; border-color: #eab308; }
+    .urgency-chip.active-emergency { background: #fee2e2; color: #991b1b; border-color: #ef4444; }
+
+    /* 2-PHOTO ROW */
+    .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+    .photo-btn {
+      margin-top: 0;
+      padding: 12px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #64748b;
+      color: #fff;
+      border-radius: 10px;
+      box-shadow: none;
+    }
+    .preview-box { text-align: center; display: none; margin-top: 6px; }
+    .preview-box img { max-width: 100%; max-height: 90px; border-radius: 8px; border: 2px solid #e2e8f0; object-fit: cover; }
+
     /* ANALYTICS CARDS */
     .stats-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 14px; }
     .stat-mini { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 6px; text-align: center; }
@@ -263,6 +295,13 @@
   </div>
   <hr style="border:0; height:1px; background:#eee; margin:16px 0;">
 
+  <label>Urgency Level</label>
+  <div class="urgency-grid">
+    <button type="button" class="urgency-chip active-normal" id="urgNormal" onclick="selectUrgency('Normal')">🟢 Normal</button>
+    <button type="button" class="urgency-chip" id="urgUrgent" onclick="selectUrgency('Urgent')">🟡 Urgent</button>
+    <button type="button" class="urgency-chip" id="urgEmergency" onclick="selectUrgency('Emergency')">🔴 Emergency</button>
+  </div>
+
   <label id="deviceLabel">Device Name</label>
   <input type="text" id="device" placeholder="Ex: Patient Monitor, X-Ray">
 
@@ -314,13 +353,25 @@
   <label>Issue Description</label>
   <textarea id="issue" rows="3" placeholder="Describe what is wrong..."></textarea>
 
-  <label>Attach Photo (Optional)</label>
-  <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="handlePhoto()">
-  <button type="button" id="photoBtn" onclick="document.getElementById('cameraInput').click()" style="background:#64748b; margin-top:4px; box-shadow:none;">📷 Take Photo</button>
+  <label>Attach Photos (Optional — up to 2)</label>
+  <input type="file" id="cameraInput1" accept="image/*" capture="environment" style="display:none" onchange="handlePhoto(1)">
+  <input type="file" id="cameraInput2" accept="image/*" capture="environment" style="display:none" onchange="handlePhoto(2)">
 
-  <div id="photoPreview" style="margin-top:10px; text-align:center; display:none;">
-    <img id="previewImg" style="max-width:100px; border-radius:10px; border:2px solid #ddd;">
-    <p style="font-size:12px; color:#16a34a; margin:4px 0;">Photo attached!</p>
+  <div class="photo-grid">
+    <div>
+      <button type="button" id="photoBtn1" class="photo-btn" onclick="document.getElementById('cameraInput1').click()">📷 1. Faulty Item</button>
+      <div id="photoPreview1" class="preview-box">
+        <img id="previewImg1">
+        <div style="font-size:10px; color:#16a34a; margin-top:2px;">Item photo ready</div>
+      </div>
+    </div>
+    <div>
+      <button type="button" id="photoBtn2" class="photo-btn" onclick="document.getElementById('cameraInput2').click()">🗺️ 2. Wide / Location</button>
+      <div id="photoPreview2" class="preview-box">
+        <img id="previewImg2">
+        <div style="font-size:10px; color:#16a34a; margin-top:2px;">Location photo ready</div>
+      </div>
+    </div>
   </div>
 
   <button id="submitBtn" onclick="sendData()">SUBMIT REQUEST</button>
@@ -388,7 +439,9 @@
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFfRUvwq62aeNcTQ2oPVBCJlhdl7jygwxKbg75RSqKK58AkpLMnLxKVZAV1N2p_zQL/exec";
   let currentCategory = "BMET";
   let selectedFloor = "G";
-  let base64Photo = "";
+  let selectedUrgency = "Normal";
+  let base64Photo1 = "";
+  let base64Photo2 = "";
 
   window.onload = function() {
     const params = new URLSearchParams(window.location.search);
@@ -427,6 +480,13 @@
     selectedFloor = floor;
     document.querySelectorAll('.floor-chip').forEach(b => b.classList.remove('active-chip'));
     el.classList.add('active-chip');
+  }
+
+  function selectUrgency(level) {
+    selectedUrgency = level;
+    document.getElementById('urgNormal').className = "urgency-chip" + (level === "Normal" ? " active-normal" : "");
+    document.getElementById('urgUrgent').className = "urgency-chip" + (level === "Urgent" ? " active-urgent" : "");
+    document.getElementById('urgEmergency').className = "urgency-chip" + (level === "Emergency" ? " active-emergency" : "");
   }
 
   function loadHospitalBranding(hospitalId) {
@@ -483,6 +543,7 @@
 
   function goToRequest(category) {
     currentCategory = category;
+    selectUrgency('Normal');
     document.getElementById('displayName').innerText = localStorage.getItem('user_name');
 
     const pill = document.getElementById('categoryPill');
@@ -589,8 +650,8 @@
       });
   }
 
-  function handlePhoto() {
-    const file = document.getElementById('cameraInput').files[0];
+  function handlePhoto(num) {
+    const file = document.getElementById('cameraInput' + num).files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = function(e) {
@@ -603,11 +664,21 @@
         canvas.width = img.width * scale;
         canvas.height = img.height * scale;
         canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-        base64Photo = canvas.toDataURL('image/jpeg', 0.7);
-        document.getElementById('previewImg').src = base64Photo;
-        document.getElementById('photoPreview').style.display = 'block';
-        document.getElementById('photoBtn').innerText = "✅ Photo Ready";
-        document.getElementById('photoBtn').style.background = "#16a34a";
+        const compressed = canvas.toDataURL('image/jpeg', 0.65);
+
+        if (num === 1) {
+          base64Photo1 = compressed;
+          document.getElementById('previewImg1').src = compressed;
+          document.getElementById('photoPreview1').style.display = 'block';
+          document.getElementById('photoBtn1').innerText = "✅ 1. Item Ready";
+          document.getElementById('photoBtn1').style.background = "#16a34a";
+        } else {
+          base64Photo2 = compressed;
+          document.getElementById('previewImg2').src = compressed;
+          document.getElementById('photoPreview2').style.display = 'block';
+          document.getElementById('photoBtn2').innerText = "✅ 2. Wide Ready";
+          document.getElementById('photoBtn2').style.background = "#16a34a";
+        }
       };
     };
     reader.readAsDataURL(file);
@@ -642,13 +713,15 @@
     const data = {
       hospital: localStorage.getItem('hospital_id'),
       category: currentCategory,
+      urgency: selectedUrgency,
       user: localStorage.getItem('user_name'),
       phone: localStorage.getItem('user_phone'),
       dept: localStorage.getItem('user_dept'),
       device: device,
       deviceId: finalIdOrLocation,
       issue: issue,
-      image: base64Photo
+      image: base64Photo1,
+      image2: base64Photo2
     };
 
     fetch(SCRIPT_URL, {
@@ -665,11 +738,15 @@
       document.getElementById('locBuilding').value = "";
       document.getElementById('locRoom').value = "";
       document.getElementById('issue').value = "";
-      base64Photo = "";
-      document.getElementById('photoPreview').style.display = 'none';
-      document.getElementById('photoBtn').innerText = "📷 Take Photo";
-      document.getElementById('photoBtn').style.background = "#64748b";
-      document.getElementById('successMsg').innerText = "The " + currentCategory + " engineering team has been notified via Telegram.";
+      base64Photo1 = "";
+      base64Photo2 = "";
+      document.getElementById('photoPreview1').style.display = 'none';
+      document.getElementById('photoPreview2').style.display = 'none';
+      document.getElementById('photoBtn1').innerText = "📷 1. Faulty Item";
+      document.getElementById('photoBtn2').innerText = "🗺️ 2. Wide / Location";
+      document.getElementById('photoBtn1').style.background = "#64748b";
+      document.getElementById('photoBtn2').style.background = "#64748b";
+      document.getElementById('successMsg').innerText = "The " + currentCategory + " engineering team has been notified via Telegram (" + selectedUrgency + " priority).";
       showScreen('successView');
     })
     .catch(err => {
