@@ -1,42 +1,127 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Pet Thom</title>
+  <title>Pet Thom - Hospital Engineering Support</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="manifest" href="manifest.json">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    /* MENU STYLES */
-    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
-    .menu-btn {
-      background: white; border: 1px solid #eee; border-radius: 12px; padding: 20px;
-      text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); cursor: pointer;
-      transition: transform 0.1s; color: #333; text-decoration: none;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f7f6;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #333;
+      box-sizing: border-box;
     }
-    .menu-btn:active { transform: scale(0.98); }
-    .menu-icon { font-size: 45px; margin-bottom: 10px; display: block; line-height: 1; }
-    .menu-img { width: 60px; height: auto; margin-bottom: 10px; display: block; }
-    .menu-label { font-size: 14px; font-weight: 600; display: block; }
-    
-    /* MAIN LAYOUT STYLES */
-    body { font-family: 'Inter', sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; color: #333; }
-    .container { background: white; width: 100%; max-width: 380px; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); display: none; animation: fadeIn 0.5s ease-in-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .container {
+      background: white;
+      width: 100%;
+      max-width: 390px;
+      padding: 28px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+      display: none;
+      animation: fadeIn 0.35s ease-in-out;
+      box-sizing: border-box;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .active { display: block; }
-    .logo-area { text-align: center; margin-bottom: 50px; }
-    .big-logo { width: 150px; height: 150px; border-radius: 30px; box-shadow: 0 8px 20px rgba(0,123,255, 0.25); object-fit: cover; }
-    .app-logo { width: 60px; height: 60px; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,123,255, 0.2); object-fit: cover; }
 
-    /* FORM ELEMENTS */
-    h2 { text-align: center; color: #1a1a1a; margin-top: 0; font-weight: 700; font-size: 24px; }
-    label { font-weight: 600; font-size: 13px; color: #666; display: block; margin-top: 15px; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
-    input, textarea, select { width: 100%; padding: 14px; border: 2px solid #eef2f5; border-radius: 12px; box-sizing: border-box; font-size: 16px; background-color: #fdfdfd; transition: all 0.2s; font-family: 'Inter', sans-serif; }
-    input:focus, textarea:focus, select:focus { border-color: #007bff; outline: none; background-color: #fff; box-shadow: 0 0 0 4px rgba(0,123,255, 0.1); }
-    button { width: 100%; padding: 16px; background: linear-gradient(135deg, #007bff, #0056b3); color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; margin-top: 25px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,123,255, 0.3); }
+    /* LOGO & BRANDING */
+    .logo-area { text-align: center; margin-bottom: 18px; }
+    .big-logo { width: 110px; height: 110px; border-radius: 24px; box-shadow: 0 8px 20px rgba(0,123,255,0.2); object-fit: contain; background: #fff; padding: 6px; }
+    .app-logo { width: 52px; height: 52px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,123,255,0.18); object-fit: contain; background: #fff; padding: 3px; }
+    .hospital-badge { font-size: 12px; font-weight: 700; color: #0056b3; background: #e8f1ff; padding: 5px 12px; border-radius: 999px; display: inline-block; margin-bottom: 8px; }
+
+    /* MENU GRID */
+    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+    .menu-btn {
+      background: #fff;
+      border: 1px solid #e9ecef;
+      border-radius: 14px;
+      padding: 18px 12px;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.15s;
+      color: #333;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .menu-btn:active { transform: scale(0.97); }
+    .menu-btn.bmet { border-top: 3px solid #007bff; }
+    .menu-btn.me { border-top: 3px solid #f59e0b; }
+    .menu-btn.hvac { border-top: 3px solid #06b6d4; }
+    .menu-btn.docs { border-top: 3px solid #6c757d; }
+    .menu-btn.analytics { border-top: 3px solid #10b981; grid-column: span 2; flex-direction: row; gap: 10px; padding: 14px; }
+    .menu-icon { font-size: 32px; margin-bottom: 8px; line-height: 1; }
+    .menu-btn.analytics .menu-icon { font-size: 22px; margin-bottom: 0; }
+    .menu-label { font-size: 13px; font-weight: 700; color: #1f2937; }
+    .menu-sub { font-size: 10px; color: #6b7280; margin-top: 3px; }
+
+    /* TYPOGRAPHY & FORMS */
+    h2 { text-align: center; color: #111827; margin: 0 0 6px 0; font-weight: 800; font-size: 21px; }
+    h3 { color: #111827; margin: 0; }
+    label { font-weight: 600; font-size: 12px; color: #4b5563; display: block; margin-top: 14px; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.4px; }
+    input, textarea, select {
+      width: 100%;
+      padding: 13px;
+      border: 2px solid #eef2f5;
+      border-radius: 12px;
+      box-sizing: border-box;
+      font-size: 15px;
+      background-color: #fdfdfd;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    input:focus, textarea:focus, select:focus { border-color: #007bff; outline: none; background-color: #fff; box-shadow: 0 0 0 3px rgba(0,123,255,0.1); }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #007bff, #0056b3);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 22px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,123,255,0.28);
+    }
     button:active { transform: scale(0.98); }
-    .btn-secondary { background: #f0f2f5; color: #555; font-size: 14px; padding: 12px; margin-top: 20px; box-shadow: none; }
+    .btn-secondary { background: #f1f5f9; color: #475569; font-size: 13px; padding: 11px; margin-top: 16px; box-shadow: none; }
+    .btn-back { background: #64748b; padding: 6px 12px; font-size: 12px; margin: 0; width: auto; box-shadow: none; }
+
+    /* ANALYTICS CARDS */
+    .stats-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 14px; }
+    .stat-mini { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 6px; text-align: center; }
+    .stat-mini .num { font-size: 20px; font-weight: 800; display: block; }
+    .stat-mini .lbl { font-size: 10px; font-weight: 600; color: #64748b; text-transform: uppercase; }
+
+    /* POWERED BY CREDIT */
+    .powered-footer {
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      text-align: center;
+      font-size: 10px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+    .powered-footer strong { color: #475569; }
+    .cat-pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #fff; margin-bottom: 6px; }
   </style>
 </head>
 <body>
@@ -44,319 +129,470 @@
 <!-- SCREEN 1: LOGIN -->
 <div class="container" id="setupView">
   <div class="logo-area">
-    <img src="icon.png" class="big-logo" alt="Pet Thom Logo">
+    <img src="icon.png" id="setupLogo" class="big-logo" alt="Hospital Logo" onerror="this.src='icon.png'">
   </div>
-  <h2>Identify Yourself</h2>
-  <label>Select Your Hospital</label>
-  <select id="setupHospital">
-    <option value="" disabled selected>-- Choose Hospital --</option>
-    <option value="SR-001">Siem Reap Provincial Hospital</option>
-    <option value="PP-002">Phnom Penh Hospital</option>
-    <option value="BB-003">Battambang Provincial Hospital</option>
-    <option value="KC-004">KampongCham Provincial Hospital</option>
-    <option value="SH-005">Sihanouk Provincial Hospital</option>
-    <option value="SV-006">SvayRieng Provincial Hospital</option>
-    <option value="BMC-007">BanteayMeanchey Provincial Hospital</option>
-  </select>
+  <h2 id="setupTitle">Pet Thom Support</h2>
+  <p style="text-align:center; color:#6b7280; font-size:12px; margin:0 0 10px 0;">Engineering Support &amp; Maintenance System</p>
+
+  <div id="hospitalSelectGroup">
+    <label>Select Your Hospital</label>
+    <select id="setupHospital">
+      <option value="" disabled selected>-- Choose Hospital --</option>
+      <option value="SR-001">Siem Reap Provincial Hospital</option>
+      <option value="PP-002">Phnom Penh Hospital</option>
+      <option value="BB-003">Battambang Provincial Hospital</option>
+      <option value="KC-004">Kampong Cham Provincial Hospital</option>
+      <option value="SH-005">Sihanouk Provincial Hospital</option>
+      <option value="SV-006">Svay Rieng Provincial Hospital</option>
+      <option value="BMC-007">Banteay Meanchey Provincial Hospital</option>
+    </select>
+  </div>
 
   <label>Your Name</label>
   <input type="text" id="setupName" placeholder="Ex: Dr. Sokha">
   <label>Phone Number</label>
   <input type="tel" id="setupPhone" placeholder="012 345 678">
   <label>Department</label>
-  <input type="text" id="setupDept" placeholder="Ex: ICU, ER, X-Ray">
+  <input type="text" id="setupDept" placeholder="Ex: ICU, ER, X-Ray, Ward">
 
   <button onclick="saveProfile()">Start App</button>
-  
-   <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
-    <p style="color: #888; font-size: 13px; margin-bottom: 5px;">Are you an Engineer?</p>
-    <a href="https://forum.petthom.com" target="_blank" style="color: #007bff; text-decoration: none; font-weight: 600; font-size: 14px;">
-      🔧 Go to Engineering Forum
-    </a>
-  </div>
 
-  <div style="margin-top: 40px; text-align: center; opacity: 0.6;">
-    <p style="font-size: 11px; color: #999; margin: 0;">Designed & Developed by <br><strong style="color: #555;">Hor Sophanna</strong></p>
-    <p style="font-size: 10px; color: #aaa; margin-top: 4px;">Healthcare Technology Consultant</p>
-    <p style="font-size: 10px; color: #ccc; margin-top: 15px;">v1.0 &copy; 2026</p>
+  <div class="powered-footer">
+    Powered by <strong>Pet Thom</strong> • Healthcare Technology &amp; Engineering<br>
+    Developed &amp; Maintained by <strong>Hor Sophanna</strong>
   </div>
 </div>
 
 <!-- SCREEN 2: MAIN DASHBOARD -->
-<div class="container" id="dashboardView" style="display:none;">
-  <div style="text-align:center; margin-bottom:20px;">
+<div class="container" id="dashboardView">
+  <div style="text-align:center; margin-bottom:10px;">
+    <img src="icon.png" id="dashLogo" class="app-logo" alt="Logo" style="margin-bottom:8px;" onerror="this.src='icon.png'">
+    <div><span class="hospital-badge" id="dashHospitalName">Pet Thom</span></div>
     <h2 id="welcomeMsg">Welcome</h2>
-    <p style="color:#888; font-size:12px;">What would you like to do today?</p>
+    <p style="color:#6b7280; font-size:12px; margin:4px 0 0 0;">Select the engineering team you need:</p>
   </div>
 
   <div class="menu-grid">
-    <div class="menu-btn" onclick="goToRequest()">
-      <img src="engineer_icon.png" class="menu-img" alt="Engineer" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-      <span class="menu-icon" style="display:none;">👨‍🔧</span>
-      <span class="menu-label">Request Support</span>
+    <div class="menu-btn bmet" onclick="goToRequest('BMET')">
+      <span class="menu-icon">🔧</span>
+      <span class="menu-label">Biomedical</span>
+      <span class="menu-sub">Medical Equipment</span>
     </div>
-    <a href="https://forum.petthom.com" target="_blank" class="menu-btn">
-      <span class="menu-icon">💬</span>
-      <span class="menu-label">Engineer Forum</span>
-    </a>
-    <div class="menu-btn" onclick="goToDocs()">
+    <div class="menu-btn me" onclick="goToRequest('M&E')">
+      <span class="menu-icon">⚡</span>
+      <span class="menu-label">M&amp;E Team</span>
+      <span class="menu-sub">Power, Water, Gas</span>
+    </div>
+    <div class="menu-btn hvac" onclick="goToRequest('HVAC')">
+      <span class="menu-icon">❄️</span>
+      <span class="menu-label">HVAC / AC</span>
+      <span class="menu-sub">Cooling &amp; Ventilation</span>
+    </div>
+    <div class="menu-btn docs" onclick="goToDocs()">
       <span class="menu-icon">📂</span>
       <span class="menu-label">Useful Docs</span>
+      <span class="menu-sub">SOPs &amp; Manuals</span>
     </div>
-    <div class="menu-btn" onclick="openManager()">
+    <div class="menu-btn analytics" onclick="openManager()">
       <span class="menu-icon">📊</span>
-      <span class="menu-label">Analytics</span>
+      <span class="menu-label">Management Analytics</span>
     </div>
   </div>
-  <button class="btn-secondary" onclick="resetProfile()" style="margin-top:30px;">Logout</button>
+
+  <button class="btn-secondary" onclick="resetProfile()">Logout / Switch Profile</button>
+
+  <div class="powered-footer">
+    Powered by <strong>Pet Thom</strong> • Healthcare Technology &amp; Engineering
+  </div>
 </div>
 
 <!-- SCREEN 3: DOCUMENTS -->
-<div class="container" id="docsView" style="display:none;">
-  <h3>📂 Useful Documents</h3>
-  <button onclick="goHome()" style="background:#6c757d; padding:5px 10px; font-size:12px; margin-bottom:15px; width:auto;">&larr; Back</button>
-  <div style="margin-top:15px;">
-    <div style="padding:15px; border-bottom:1px solid #eee;">
-      <strong>📘 Ministry Guidelines</strong><br>
-      <a href="#" style="color:#007bff; text-decoration:none;">Download PDF</a>
-    </div>
-    <div style="padding:15px; border-bottom:1px solid #eee;">
-      <strong>📕 Equipment Manuals</strong><br>
-      <a href="#" style="color:#007bff; text-decoration:none;">Open Drive Folder</a>
-    </div>
+<div class="container" id="docsView">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+    <h3>📂 Useful Documents</h3>
+    <button class="btn-back" onclick="goHome()">&larr; Back</button>
+  </div>
+  <div style="padding:14px; border:1px solid #eee; border-radius:12px; margin-bottom:10px;">
+    <strong>📘 Ministry Guidelines</strong><br>
+    <a href="#" style="color:#007bff; text-decoration:none; font-size:13px;">Download PDF</a>
+  </div>
+  <div style="padding:14px; border:1px solid #eee; border-radius:12px;">
+    <strong>📕 Equipment Manuals &amp; SOPs</strong><br>
+    <a href="#" style="color:#007bff; text-decoration:none; font-size:13px;">Open Drive Folder</a>
+  </div>
+  <div class="powered-footer">
+    Powered by <strong>Pet Thom</strong> • Healthcare Technology &amp; Engineering
   </div>
 </div>
 
 <!-- SCREEN 4: REPORT FORM -->
 <div class="container" id="formView">
-  <div style="text-align:center; margin-bottom:20px;">
-    <button onclick="goHome()" style="background:#6c757d; padding:5px 10px; font-size:12px; margin-bottom:10px; width:auto; float:left;">&larr; Menu</button>
-    <img src="icon.png" class="app-logo" style="margin-right:50px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+    <button class="btn-back" onclick="goHome()">&larr; Menu</button>
+    <img src="icon.png" id="formLogo" class="app-logo" onerror="this.src='icon.png'">
   </div>
-  <h2 id="hospitalTitle">Support</h2>
-  <p style="text-align:center; color:#888; font-size:13px; margin-top:-10px;">User: <b id="displayName">...</b></p>
-  <hr style="border:0; height:1px; background:#eee; margin:20px 0;">
+  <div style="text-align:center;">
+    <span class="cat-pill" id="categoryPill" style="background:#007bff;">BMET</span>
+    <h2 id="formHeading">Biomedical Support</h2>
+    <p style="color:#6b7280; font-size:12px; margin:2px 0 0 0;">Reporter: <b id="displayName">...</b></p>
+  </div>
+  <hr style="border:0; height:1px; background:#eee; margin:16px 0;">
 
-  <label>Device Name</label>
-  <input type="text" id="device" placeholder="Ex: X-Ray Room 1">
-  <label>Device ID / Asset Tag (A-Z, 0-9 Only)</label>
-  <input type="text" id="deviceId" placeholder="Ex: EQ202688" style="text-transform: uppercase; letter-spacing: 1px; font-weight: bold;" oninput="this.value = this.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase()">
+  <label id="deviceLabel">Device Name</label>
+  <input type="text" id="device" placeholder="Ex: Patient Monitor, X-Ray">
+
+  <label id="deviceIdLabel">Device ID / Asset Tag (A-Z, 0-9 Only)</label>
+  <input type="text" id="deviceId" placeholder="Ex: SR1292" style="text-transform: uppercase; letter-spacing: 0.5px; font-weight: bold;">
+
   <label>Issue Description</label>
-  <textarea id="issue" rows="4" placeholder="Describe what is wrong..."></textarea>
-  
+  <textarea id="issue" rows="3" placeholder="Describe what is wrong..."></textarea>
+
   <label>Attach Photo (Optional)</label>
   <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="handlePhoto()">
-  <button type="button" id="photoBtn" onclick="document.getElementById('cameraInput').click()" style="background: #6c757d; margin-top: 5px;">📷 Take Photo</button>
-  
-  <div id="photoPreview" style="margin-top: 10px; text-align: center; display: none;">
-    <img id="previewImg" style="max-width: 100px; border-radius: 10px; border: 2px solid #ddd;">
-    <p style="font-size: 12px; color: green; margin: 5px 0;">Photo attached!</p>
+  <button type="button" id="photoBtn" onclick="document.getElementById('cameraInput').click()" style="background:#64748b; margin-top:4px; box-shadow:none;">📷 Take Photo</button>
+
+  <div id="photoPreview" style="margin-top:10px; text-align:center; display:none;">
+    <img id="previewImg" style="max-width:100px; border-radius:10px; border:2px solid #ddd;">
+    <p style="font-size:12px; color:#16a34a; margin:4px 0;">Photo attached!</p>
   </div>
-  <button onclick="sendData()">SUBMIT REQUEST</button>
+
+  <button id="submitBtn" onclick="sendData()">SUBMIT REQUEST</button>
+
+  <div class="powered-footer">
+    Powered by <strong>Pet Thom</strong> • Healthcare Technology &amp; Engineering
+  </div>
 </div>
 
 <!-- SCREEN 5: SUCCESS -->
-<div class="container" id="successView" style="text-align: center; padding: 50px 30px;">
-  <div style="font-size: 60px; margin-bottom: 20px;">✅</div>
+<div class="container" id="successView" style="text-align:center; padding:40px 28px;">
+  <div style="font-size:56px; margin-bottom:14px;">✅</div>
   <h2>Request Sent!</h2>
-  <p style="color:#666; margin-bottom: 30px;">The engineering team has been notified.</p>
-  <button onclick="goHome()" style="background: #28a745; box-shadow: 0 4px 10px rgba(40,167,69,0.3);">Back to Home</button>
+  <p style="color:#6b7280; font-size:14px; margin-bottom:24px;" id="successMsg">The engineering team has been notified via Telegram.</p>
+  <button onclick="goHome()" style="background:#16a34a; box-shadow:0 4px 10px rgba(22,163,74,0.3);">Back to Home</button>
+  <div class="powered-footer">
+    Powered by <strong>Pet Thom</strong> • Healthcare Technology &amp; Engineering
+  </div>
 </div>
 
 <!-- SCREEN 6: MANAGER ANALYTICS -->
-<div class="container" id="managerView" style="max-width: 400px;">
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-    <h2 style="margin:0;">📊 Analytics</h2>
-    <button onclick="closeManager()" style="width:auto; padding:8px 15px; margin:0; font-size:12px; background:#6c757d;">Close</button>
+<div class="container" id="managerView">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+    <div>
+      <h2 style="text-align:left; font-size:19px;">📊 Analytics</h2>
+      <div style="font-size:11px; color:#64748b;" id="analyticsHospitalLabel">Powered by Pet Thom</div>
+    </div>
+    <button class="btn-back" onclick="closeManager()">Close</button>
   </div>
-  <div class="info-box" style="background: #eef2f5; color: #333; text-align: left;">
-    <h3 style="margin:0 0 5px 0; font-size:14px; color:#666;">TOTAL REQUESTS</h3>
-    <span id="totalTickets" style="font-size: 32px; font-weight: 800; color: #007bff;">0</span>
+
+  <div style="background:#e8f1ff; border-radius:14px; padding:14px; text-align:center;">
+    <div style="font-size:11px; font-weight:700; color:#1e40af; text-transform:uppercase;">Total Support Requests</div>
+    <div id="totalTickets" style="font-size:34px; font-weight:800; color:#0056b3;">0</div>
   </div>
-  <h3 style="margin-top:25px; border-bottom: 2px solid #eee; padding-bottom: 10px;">🏆 Most Problematic Devices</h3>
-  <div id="statsList" style="margin-top: 15px;">
-    <p style="text-align:center; color:#999;">Loading data...</p>
+
+  <div class="stats-row">
+    <div class="stat-mini">
+      <span class="num" id="countBMET" style="color:#007bff;">0</span>
+      <span class="lbl">BMET</span>
+    </div>
+    <div class="stat-mini">
+      <span class="num" id="countME" style="color:#d97706;">0</span>
+      <span class="lbl">M&amp;E</span>
+    </div>
+    <div class="stat-mini">
+      <span class="num" id="countHVAC" style="color:#0891b2;">0</span>
+      <span class="lbl">HVAC</span>
+    </div>
+  </div>
+
+  <h3 style="margin-top:20px; font-size:14px; border-bottom:2px solid #f1f5f9; padding-bottom:8px;">🏆 Most Reported Items</h3>
+  <div id="statsList" style="margin-top:12px;">
+    <p style="text-align:center; color:#94a3b8; font-size:13px;">Loading data...</p>
+  </div>
+
+  <div class="powered-footer">
+    Analytics Report — Powered by <strong>Pet Thom</strong><br>
+    Developed by <strong>Hor Sophanna</strong>
   </div>
 </div>
 
 <script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFfRUvwq62aeNcTQ2oPVBCJlhdl7jygwxKbg75RSqKK58AkpLMnLxKVZAV1N2p_zQL/exec";
+  let currentCategory = "BMET";
+  let base64Photo = "";
+
   window.onload = function() {
-    var savedHospital = localStorage.getItem('hospital_id');
-    var savedName = localStorage.getItem('user_name');
     const params = new URLSearchParams(window.location.search);
-    if (params.has('h')) { document.getElementById('setupHospital').value = params.get('h'); }
-    if (savedHospital && savedName) { showDashboard(savedName); } 
-    else { document.getElementById('setupView').classList.add('active'); }
+    const urlHospital = params.get('h');
+
+    if (urlHospital) {
+      localStorage.setItem('forced_hospital', urlHospital);
+      document.getElementById('setupHospital').value = urlHospital;
+      document.getElementById('hospitalSelectGroup').style.display = 'none';
+      loadHospitalBranding(urlHospital);
+    }
+
+    const savedHospital = urlHospital || localStorage.getItem('hospital_id');
+    const savedName = localStorage.getItem('user_name');
+
+    if (savedHospital) {
+      loadHospitalBranding(savedHospital);
+    }
+
+    if (savedHospital && savedName) {
+      if (urlHospital) localStorage.setItem('hospital_id', urlHospital);
+      showDashboard(savedName);
+    } else {
+      showScreen('setupView');
+    }
+  };
+
+  function showScreen(id) {
+    ['setupView', 'dashboardView', 'docsView', 'formView', 'successView', 'managerView'].forEach(v => {
+      document.getElementById(v).classList.remove('active');
+    });
+    document.getElementById(id).classList.add('active');
+  }
+
+  function loadHospitalBranding(hospitalId) {
+    const cachedName = localStorage.getItem('hosp_name_' + hospitalId);
+    const cachedLogo = localStorage.getItem('hosp_logo_' + hospitalId);
+    if (cachedName) applyBranding(cachedName, cachedLogo || "icon.png");
+
+    fetch(SCRIPT_URL + "?action=getHospitalInfo&hospital=" + encodeURIComponent(hospitalId))
+      .then(res => res.json())
+      .then(info => {
+        if (info.status === "success") {
+          localStorage.setItem('hosp_name_' + hospitalId, info.name);
+          localStorage.setItem('hosp_logo_' + hospitalId, info.logo || "icon.png");
+          applyBranding(info.name, info.logo || "icon.png");
+        }
+      })
+      .catch(() => {});
+  }
+
+  function applyBranding(name, logo) {
+    document.getElementById('setupTitle').innerText = name;
+    document.getElementById('dashHospitalName').innerText = name;
+    document.getElementById('analyticsHospitalLabel').innerText = name + " • Powered by Pet Thom";
+    document.getElementById('setupLogo').src = logo;
+    document.getElementById('dashLogo').src = logo;
+    document.getElementById('formLogo').src = logo;
   }
 
   function saveProfile() {
-    var name = document.getElementById('setupName').value;
-    var phone = document.getElementById('setupPhone').value;
-    var dept = document.getElementById('setupDept').value;
-    var hospital = document.getElementById('setupHospital').value;
+    const name = document.getElementById('setupName').value.trim();
+    const phone = document.getElementById('setupPhone').value.trim();
+    const dept = document.getElementById('setupDept').value.trim();
+    const hospital = localStorage.getItem('forced_hospital') || document.getElementById('setupHospital').value;
 
-    if(name && phone && dept && hospital) {
-      localStorage.setItem('user_name', name);
-      localStorage.setItem('user_phone', phone);
-      localStorage.setItem('user_dept', dept);
-      localStorage.setItem('hospital_id', hospital);
-      logLogin(name, phone, dept, hospital);
-      showDashboard(name);
-    } else { alert("Please fill all fields"); }
+    if (!name || !phone || !dept || !hospital) {
+      alert("Please fill in all fields.");
+      return;
+    }
+
+    localStorage.setItem('user_name', name);
+    localStorage.setItem('user_phone', phone);
+    localStorage.setItem('user_dept', dept);
+    localStorage.setItem('hospital_id', hospital);
+
+    logLogin(name, phone, dept, hospital);
+    loadHospitalBranding(hospital);
+    showDashboard(name);
   }
 
   function showDashboard(name) {
-    document.getElementById('setupView').classList.remove('active');
-    document.getElementById('dashboardView').style.display = 'block';
     document.getElementById('welcomeMsg').innerText = "Welcome, " + name;
+    showScreen('dashboardView');
   }
 
-  function goToRequest() {
-    document.getElementById('dashboardView').style.display = 'none';
-    document.getElementById('formView').classList.add('active');
+  function goToRequest(category) {
+    currentCategory = category;
     document.getElementById('displayName').innerText = localStorage.getItem('user_name');
-    document.getElementById('hospitalTitle').innerText = localStorage.getItem('hospital_id');
+
+    const pill = document.getElementById('categoryPill');
+    const heading = document.getElementById('formHeading');
+    const devLabel = document.getElementById('deviceLabel');
+    const devInput = document.getElementById('device');
+    const idLabel = document.getElementById('deviceIdLabel');
+    const idInput = document.getElementById('deviceId');
+
+    if (category === "M&E") {
+      pill.innerText = "⚡ M&E TEAM";
+      pill.style.background = "#d97706";
+      heading.innerText = "M&E Support Request";
+      devLabel.innerText = "Equipment / System";
+      devInput.placeholder = "Ex: Main Panel, Generator, Water Pump";
+      idLabel.innerText = "Location / Floor / Room";
+      idInput.placeholder = "Ex: Building B, Floor 2";
+      idInput.style.textTransform = "none";
+    } else if (category === "HVAC") {
+      pill.innerText = "❄️ HVAC / AC TEAM";
+      pill.style.background = "#0891b2";
+      heading.innerText = "HVAC / AC Support";
+      devLabel.innerText = "AC / Ventilation Unit";
+      devInput.placeholder = "Ex: Split AC, Chiller, Exhaust Fan";
+      idLabel.innerText = "Location / Room";
+      idInput.placeholder = "Ex: ICU Room 3";
+      idInput.style.textTransform = "none";
+    } else {
+      pill.innerText = "🔧 BIOMEDICAL (BMET)";
+      pill.style.background = "#007bff";
+      heading.innerText = "Biomedical Support";
+      devLabel.innerText = "Device Name";
+      devInput.placeholder = "Ex: Patient Monitor, X-Ray";
+      idLabel.innerText = "Device ID / Asset Tag";
+      idInput.placeholder = "Ex: SR1292";
+      idInput.style.textTransform = "uppercase";
+    }
+
+    showScreen('formView');
   }
 
-  function goToDocs() {
-    document.getElementById('dashboardView').style.display = 'none';
-    document.getElementById('docsView').style.display = 'block';
-    document.getElementById('docsView').classList.add('active');
-  }
-
-  function goHome() {
-    document.getElementById('formView').classList.remove('active');
-    document.getElementById('docsView').style.display = 'none';
-    document.getElementById('successView').classList.remove('active');
-    document.getElementById('dashboardView').style.display = 'block';
-  }
+  function goToDocs() { showScreen('docsView'); }
+  function goHome() { showScreen('dashboardView'); }
 
   function resetProfile() {
-    if(confirm("Log out and change details?")) { localStorage.clear(); location.reload(); }
+    if (confirm("Log out and change details?")) {
+      const forced = localStorage.getItem('forced_hospital');
+      localStorage.clear();
+      if (forced) localStorage.setItem('forced_hospital', forced);
+      location.reload();
+    }
   }
 
   function logLogin(name, phone, dept, hospital) {
-    var data = { type: "login_log", user: name, phone: phone, dept: dept, hospital: hospital };
-    var url = "https://script.google.com/macros/s/AKfycbwFfRUvwq62aeNcTQ2oPVBCJlhdl7jygwxKbg75RSqKK58AkpLMnLxKVZAV1N2p_zQL/exec"; 
-    fetch(url, { method: "POST", body: JSON.stringify(data) });
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: JSON.stringify({ type: "login_log", user: name, phone, dept, hospital })
+    });
   }
 
   function openManager() {
-    var pin = prompt("Enter Manager PIN:");
-    if (pin === "1234") { 
-      document.getElementById('dashboardView').style.display = 'none';
-      document.getElementById('managerView').classList.add('active');
+    const pin = prompt("Enter Manager PIN:");
+    if (pin === "1234") {
+      showScreen('managerView');
       fetchStats();
-    } else if (pin != null) { alert("Wrong PIN."); }
+    } else if (pin !== null) {
+      alert("Wrong PIN.");
+    }
   }
 
-  function closeManager() {
-    document.getElementById('managerView').classList.remove('active');
-    document.getElementById('dashboardView').style.display = 'block'; 
-  }
+  function closeManager() { showScreen('dashboardView'); }
 
   function fetchStats() {
-    var hospitalId = localStorage.getItem('hospital_id');
-    var scriptUrl = "https://script.google.com/macros/s/AKfycbwFfRUvwq62aeNcTQ2oPVBCJlhdl7jygwxKbg75RSqKK58AkpLMnLxKVZAV1N2p_zQL/exec"; 
-    var url = scriptUrl + "?action=getStats&hospital=" + hospitalId;
+    const hospitalId = localStorage.getItem('hospital_id');
+    document.getElementById('statsList').innerHTML = "<p style='text-align:center; color:#94a3b8; font-size:13px;'>Loading data...</p>";
 
-    fetch(url)
-      .then(response => response.json())
+    fetch(SCRIPT_URL + "?action=getStats&hospital=" + encodeURIComponent(hospitalId))
+      .then(res => res.json())
       .then(data => {
         if (data.status === "success") {
           document.getElementById('totalTickets').innerText = data.total_tickets;
-          var html = "";
-          data.top_devices.forEach(function(item) {
-            var percent = Math.round((item[1] / data.total_tickets) * 100);
+          const byCat = data.by_category || {};
+          document.getElementById('countBMET').innerText = byCat["BMET"] || 0;
+          document.getElementById('countME').innerText = byCat["M&E"] || 0;
+          document.getElementById('countHVAC').innerText = byCat["HVAC"] || 0;
+
+          let html = "";
+          data.top_devices.forEach(item => {
+            const percent = Math.round((item[1] / data.total_tickets) * 100);
             html += `
-              <div style="margin-bottom: 15px;">
-                <div style="display:flex; justify-content:space-between; font-weight:600; font-size:14px; margin-bottom:5px;">
+              <div style="margin-bottom:12px;">
+                <div style="display:flex; justify-content:space-between; font-weight:600; font-size:13px; margin-bottom:4px;">
                   <span>${item[0]}</span>
                   <span>${item[1]} issues</span>
                 </div>
-                <div style="background:#eee; height:8px; border-radius:4px; overflow:hidden;">
-                  <div style="background:#dc3545; height:100%; width:${percent}%"></div>
+                <div style="background:#f1f5f9; height:8px; border-radius:4px; overflow:hidden;">
+                  <div style="background:#ef4444; height:100%; width:${percent}%"></div>
                 </div>
               </div>`;
           });
           document.getElementById('statsList').innerHTML = html;
-        } else { document.getElementById('statsList').innerHTML = "<p>No data found.</p>"; }
-      })
-      .catch(error => { document.getElementById('statsList').innerHTML = "<p style='color:red'>Error loading data.</p>"; });
-  }
-
-  var base64Photo = "";
-  function handlePhoto() {
-    var input = document.getElementById('cameraInput');
-    var file = input.files[0];
-    if (file) {
-      var reader = new FileReader();
-      reader.onload = function(e) {
-        var img = new Image();
-        img.src = e.target.result;
-        img.onload = function() {
-          var canvas = document.createElement('canvas');
-          var ctx = canvas.getContext('2d');
-          var MAX_WIDTH = 800;
-          var scale = MAX_WIDTH / img.width;
-          canvas.width = MAX_WIDTH;
-          canvas.height = img.height * scale;
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          base64Photo = canvas.toDataURL('image/jpeg', 0.7); 
-          document.getElementById('previewImg').src = base64Photo;
-          document.getElementById('photoPreview').style.display = 'block';
-          document.getElementById('photoBtn').innerText = "✅ Photo Ready";
-          document.getElementById('photoBtn').style.background = "#28a745";
+        } else {
+          document.getElementById('statsList').innerHTML = "<p style='text-align:center; color:#94a3b8; font-size:13px;'>No data recorded yet.</p>";
         }
-      }
-      reader.readAsDataURL(file);
-    }
+      })
+      .catch(() => {
+        document.getElementById('statsList').innerHTML = "<p style='color:red; text-align:center; font-size:13px;'>Error loading data.</p>";
+      });
   }
-  
+
+  function handlePhoto() {
+    const file = document.getElementById('cameraInput').files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.src = e.target.result;
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const MAX_WIDTH = 800;
+        const scale = Math.min(1, MAX_WIDTH / img.width);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        base64Photo = canvas.toDataURL('image/jpeg', 0.7);
+        document.getElementById('previewImg').src = base64Photo;
+        document.getElementById('photoPreview').style.display = 'block';
+        document.getElementById('photoBtn').innerText = "✅ Photo Ready";
+        document.getElementById('photoBtn').style.background = "#16a34a";
+      };
+    };
+    reader.readAsDataURL(file);
+  }
+
   function sendData() {
-  var url = "https://script.google.com/macros/s/AKfycbwFfRUvwq62aeNcTQ2oPVBCJlhdl7jygwxKbg75RSqKK58AkpLMnLxKVZAV1N2p_zQL/exec";
-  var btn = document.querySelector('#formView button[onclick="sendData()"]');
-  btn.disabled = true;
-  btn.innerText = "Sending...";
-  btn.style.opacity = "0.7";
+    const device = document.getElementById('device').value.trim();
+    const issue = document.getElementById('issue').value.trim();
+    if (!device || !issue) {
+      alert("Please enter the item/device and issue description.");
+      return;
+    }
 
-  var data = {
-    hospital: localStorage.getItem('hospital_id'),
-    user: localStorage.getItem('user_name'),
-    phone: localStorage.getItem('user_phone'),
-    dept: localStorage.getItem('user_dept'),
-    device: document.getElementById('device').value,
-    deviceId: document.getElementById('deviceId').value,
-    issue: document.getElementById('issue').value,
-    image: base64Photo
-  };
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.innerText = "Sending...";
+    btn.style.opacity = "0.7";
 
-  fetch(url, {
-    method: "POST",
-    mode: "no-cors",
-    body: JSON.stringify(data)
-  })
-  .then(() => {
-    btn.disabled = false;
-    btn.innerText = "SUBMIT REQUEST";
-    btn.style.opacity = "1";
-    document.getElementById('device').value = "";
-    document.getElementById('deviceId').value = "";
-    document.getElementById('issue').value = "";
-    base64Photo = "";
-    document.getElementById('photoPreview').style.display = 'none';
-    document.getElementById('photoBtn').innerText = "📷 Take Photo";
-    document.getElementById('photoBtn').style.background = "#6c757d";
+    const data = {
+      hospital: localStorage.getItem('hospital_id'),
+      category: currentCategory,
+      user: localStorage.getItem('user_name'),
+      phone: localStorage.getItem('user_phone'),
+      dept: localStorage.getItem('user_dept'),
+      device: device,
+      deviceId: document.getElementById('deviceId').value.trim(),
+      issue: issue,
+      image: base64Photo
+    };
 
-    document.getElementById('formView').classList.remove('active');
-    document.getElementById('successView').classList.add('active');
-  })
-  .catch(error => {
-    alert("Real error: " + error.message);
-    btn.disabled = false;
-    btn.innerText = "SUBMIT REQUEST";
-    btn.style.opacity = "1";
-  });
-}
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: JSON.stringify(data)
+    })
+    .then(() => {
+      btn.disabled = false;
+      btn.innerText = "SUBMIT REQUEST";
+      btn.style.opacity = "1";
+      document.getElementById('device').value = "";
+      document.getElementById('deviceId').value = "";
+      document.getElementById('issue').value = "";
+      base64Photo = "";
+      document.getElementById('photoPreview').style.display = 'none';
+      document.getElementById('photoBtn').innerText = "📷 Take Photo";
+      document.getElementById('photoBtn').style.background = "#64748b";
+      document.getElementById('successMsg').innerText = "The " + currentCategory + " engineering team has been notified via Telegram.";
+      showScreen('successView');
+    })
+    .catch(err => {
+      alert("Error: " + err.message);
+      btn.disabled = false;
+      btn.innerText = "SUBMIT REQUEST";
+      btn.style.opacity = "1";
+    });
+  }
 </script>
-</body> </html>
+</body>
+</html>
