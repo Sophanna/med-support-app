@@ -199,6 +199,10 @@
     </div>
   </div>
 
+  <button id="installBtn" onclick="installApp()" style="display:none; background:#0f172a; margin-top:14px; box-shadow:none;">
+    📲 Install App on Phone
+  </button>
+  
   <button class="btn-secondary" onclick="resetProfile()">Logout / Switch Profile</button>
 
  <div class="powered-footer">
@@ -596,6 +600,44 @@
       btn.style.opacity = "1";
     });
   }
+// PWA Service Worker & One-Tap Install
+  let deferredPrompt;
+  const installBtn = document.getElementById('installBtn');
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const isIos = /iphone|ipad|ipod/.test(window.navigator.userAgent.toLowerCase());
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+
+  // Android / Chrome native install prompt
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (!isStandalone && installBtn) {
+      installBtn.style.display = 'block';
+    }
+  });
+
+  // Show button for iPhone Safari users who haven't installed yet
+  if (isIos && !isStandalone && installBtn) {
+    installBtn.style.display = 'block';
+  }
+
+  function installApp() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then((choice) => {
+        if (choice.outcome === 'accepted' && installBtn) {
+          installBtn.style.display = 'none';
+        }
+        deferredPrompt = null;
+      });
+    } else if (isIos) {
+      alert("To install on iPhone:\n\n1. Tap the Share button (⬆️) at the bottom of Safari.\n2. Scroll down and tap 'Add to Home Screen'.");
+    }
+  }
+  
 </script>
 </body>
 </html>
